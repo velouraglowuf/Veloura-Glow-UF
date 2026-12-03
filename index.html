@@ -213,9 +213,7 @@ footer p{font-size:.85rem;margin-bottom:.4rem}
       </div>
     </div>
   </div>
-</section>
-
-<section id="ai-designer" class="ai-section">
+</section><section id="ai-designer" class="ai-section">
   <div class="section-header">
     <span class="section-tag">✦ Veloura Glow AI Studio</span>
     <h2>Bilda ditt eget ljus med AI</h2>
@@ -235,4 +233,173 @@ footer p{font-size:.85rem;margin-bottom:.4rem}
         <div class="ai-input-row">
           <div>
             <label for="ai-label-text" class="ai-label">2. Egen text på etiketten</label>
-            <input type="text" id="ai-label-text" class="ai-input" placeholder="T.ex. Till världens bästa mamma" oninput="syncAi
+            <input type="text" id="ai-label-text" class="ai-input" placeholder="T.ex. Till världens bästa mamma" oninput="syncAiLabel()" />
+          </div>
+          <div>
+            <label for="ai-budget" class="ai-label">3. Önskad maxbudget</label>
+            <select id="ai-budget" class="ai-input">
+              <option value="250">Valfri budget</option>
+              <option value="80">Max 80 kr</option>
+              <option value="140">Max 140 kr</option>
+              <option value="180">Max 180 kr</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn-gold" style="width:100%" onclick="generateAiCandle()">✦ Skapa mitt ljus med AI</button>
+    </div>
+
+    <div class="ai-result-card">
+      <div>
+        <div class="ai-preview-img-box">
+          <img id="ai-preview-img" src="Veloura Glow_ Ljus i varm elegans.png" alt="AI Förhandsvisning" class="crop-black-candle" />
+          <div class="ai-custom-badge" id="ai-preview-badge">Veloura Glow • ”En känsla av lyx, i varje låga.”</div>
+        </div>
+        <span class="section-tag" style="margin-bottom:.2rem">AI-rekommendation</span>
+        <h3 class="ai-result-title" id="ai-res-name">Veloura Noir – Svart Glas (200 g)</h3>
+        <div class="ai-result-meta" id="ai-res-scent">Doft: Vanilla & Warm Amber</div>
+        <ul class="ai-result-list" id="ai-res-details">
+          <li>✦ Modell: Mattsvart glasburk med guldfärgad logga (180 kr)</li>
+          <li>✦ Rekommenderat tillägg: Presentförpackning (+15 kr)</li>
+          <li>✦ Motivering: Vår mest exklusiva signaturmodell som skapar varm vardagslyx.</li>
+        </ul>
+      </div>
+      <div class="ai-price-row">
+        <div>
+          <span style="font-size:.78rem;color:#CFC5B9;display:block">Totalt AI-pris</span>
+          <span class="serif" style="font-size:1.9rem;color:var(--champagne-soft);font-weight:700"><span id="ai-res-price">195</span> kr</span>
+        </div>
+        <button type="button" class="btn-gold" onclick="addAiCandleToCart()">Lägg i varukorg</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tillval" class="addons-section">
+  <div class="section-header">
+    <span class="section-tag">Skräddarsy din beställning</span>
+    <h2>Gör ditt ljus extra speciellt</h2>
+    <p>Välj valfri ljusmodell och doft, och lägg till extra tillbehör nedan. Slutpriset uppdateras automatiskt.</p>
+  </div>
+  <div class="customizer-box">
+    <div class="step-row">
+      <div>
+        <label for="base-candle" class="step-label">1. Välj ljusmodell (60 kr – 180 kr)</label>
+        <select id="base-candle" class="candle-select" onchange="updateCustomPrice()">
+          <option value="60" data-name="Champagne Travel Tin">Champagne Travel Tin – 60 kr</option>
+          <option value="99" data-name="Veloura Classic – Klarglas">Veloura Classic – Klarglas – 99 kr</option>
+          <option value="119" data-name="Skulpturalt Bubbelljus">Skulpturalt Bubbelljus – 119 kr</option>
+          <option value="129" data-name="Spiralpelarljus">Spiralpelarljus – 129 kr</option>
+          <option value="159" data-name="Räfflat Kristallglas (200 g)">Räfflat Kristallglas (200 g) – 159 kr</option>
+          <option value="180" data-name="Veloura Noir – Svart Glas (200 g)">Veloura Noir – Svart Glas (200 g) – 180 kr</option>
+        </select>
+      </div>
+      <div>
+        <label for="scent-select" class="step-label">2. Välj doft (ingår)</label>
+        <select id="scent-select" class="candle-select">
+          <option value="Vanilla & Warm Amber">Vanilla & Warm Amber (Varm vanilj & bärnsten)</option>
+          <option value="Cashmere & Sandalwood">Cashmere & Sandalwood (Kashmir & sandelträ)</option>
+          <option value="Champagne & White Tea">Champagne & White Tea (Champagne & vitt te)</option>
+          <option value="Oparfymerat / Rent sojavax">Oparfymerat (Rent naturligt sojavax)</option>
+        </select>
+      </div>
+    </div>
+
+    <span class="step-label">3. Välj frivilliga tillägg (klicka för att lägga till)</span>
+    <div class="addons-grid">
+      <div class="addon-option" data-name="Presentförpackning" data-price="15" onclick="toggleAddon(this)"><div class="addon-top"><span class="addon-title">Presentförpackning</span><span class="addon-price">+15 kr</span></div><p class="addon-desc">Elegant presentask som skyddar ljuset.</p></div>
+      <div class="addon-option" data-name="Personligt presentkort" data-price="10" onclick="toggleAddon(this,true)"><div class="addon-top"><span class="addon-title">Personligt presentkort</span><span class="addon-price">+10 kr</span></div><p class="addon-desc">Lyxigt kort i krämvitt med egen hälsning.</p></div>
+      <div class="addon-option" data-name="Tändsticksask" data-price="10" onclick="toggleAddon(this)"><div class="addon-top"><span class="addon-title">Tändsticksask</span><span class="addon-price">+10 kr</span></div><p class="addon-desc">Stilren tändsticksask som matchar ljuset.</p></div>
+      <div class="addon-option" data-name="Extra fin presentetikett" data-price="10" onclick="toggleAddon(this)"><div class="addon-top"><span class="addon-title">Extra fin presentetikett</span><span class="addon-price">+10 kr</span></div><p class="addon-desc">Gåvoetikett med guld- & champagnedetaljer.</p></div>
+      <div class="addon-option" data-name="Champagnefärgat sidenband" data-price="10" onclick="toggleAddon(this)"><div class="addon-top"><span class="addon-title">Champagnefärgat sidenband</span><span class="addon-price">+10 kr</span></div><p class="addon-desc">Handsytt sidenband runt ljus eller ask.</p></div>
+      <div class="addon-option" data-name="Presentpåse i beige & guld" data-price="15" onclick="toggleAddon(this)"><div class="addon-top"><span class="addon-title">Presentpåse i beige & guld</span><span class="addon-price">+15 kr</span></div><p class="addon-desc">Exklusiv bärpåse med silkespapper.</p></div>
+      <div class="addon-option" data-name="Vektrimmer & skötselråd" data-price="25" onclick="toggleAddon(this)"><div class="addon-top"><span class="addon-title">Vektrimmer & skötselråd</span><span class="addon-price">+25 kr</span></div><p class="addon-desc">Håller veken i perfekt längd för sotfri låga.</p></div>
+      <div class="addon-option" data-name="Komplett gåvoinslagning" data-price="20" onclick="toggleAddon(this)"><div class="addon-top"><span class="addon-title">Komplett gåvoinslagning</span><span class="addon-price">+20 kr</span></div><p class="addon-desc">Cellofan, silkespapper och guldsigill.</p></div>
+    </div>
+
+    <div id="greeting-wrap" class="greeting-input-wrap">
+      <label for="greeting-text" class="step-label">Skriv din hälsning till presentkortet:</label>
+      <input type="text" id="greeting-text" placeholder="T.ex. Grattis på födelsedagen! Kram..." />
+    </div>
+
+    <div class="summary-bar">
+      <div>
+        <div class="summary-details" id="summary-breakdown">Grundpris: 60 kr + Tillägg: 0 kr</div>
+        <div class="summary-total">Slutpris: <span id="custom-total-price">60</span> kr</div>
+      </div>
+      <button class="btn-gold" onclick="addCustomToCart()">Lägg i varukorg</button>
+    </div>
+  </div>
+</section>
+
+<div id="cart-modal" class="cart-modal" onclick="if(event.target===this)toggleCart(false)">
+  <div class="cart-panel">
+    <div>
+      <div class="cart-header">
+        <h3 class="serif" style="font-size:1.7rem">Din varukorg</h3>
+        <button class="close-cart" onclick="toggleCart(false)">&times;</button>
+      </div>
+      <div id="cart-items-list" class="cart-items"><p style="color:var(--brown-mid);font-size:.9rem">Din varukorg är tom.</p></div>
+    </div>
+    <div class="checkout-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <span style="font-weight:600">Totalt att betala:</span>
+        <span class="serif" style="font-size:1.8rem;font-weight:700"><span id="cart-total">0</span> kr</span>
+      </div>
+      <input type="text" id="cust-name" placeholder="Ditt för- och efternamn" />
+      <input type="text" id="cust-contact" placeholder="Telefonnummer (Swish) eller e-post" />
+      <button class="btn-gold" style="width:100%" onclick="submitOrder()">Skicka beställning</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span class="brand-name">VELOURA GLOW UF</span>
+  <p style="font-style:italic;color:var(--champagne-soft)">”En känsla av lyx, i varje låga.”</p>
+  <p>Handgjorda doftljus i sojavax • Malmö • Instagram: @VelouraGlowUF</p>
+</footer>
+
+<script>
+let cart=[];
+let currentAiDesign={name:'Veloura Noir – Svart Glas (200 g)',scent:'Vanilla & Warm Amber',totalPrice:195,addons:['Presentförpackning +15 kr','AI-skräddarsydd design']};
+function setAiPrompt(t){document.getElementById('ai-prompt').value=t;generateAiCandle()}
+function syncAiLabel(){const t=document.getElementById('ai-label-text').value.trim();document.getElementById('ai-preview-badge').textContent=t?`Veloura Glow • ”${t}”`:'Veloura Glow • ”En känsla av lyx, i varje låga.”'}
+function generateAiCandle(){
+  const p=document.getElementById('ai-prompt').value.toLowerCase();
+  const maxB=parseInt(document.getElementById('ai-budget').value,10);
+  const lbl=document.getElementById('ai-label-text').value.trim();
+  let m={name:'Veloura Noir – Svart Glas (200 g)',basePrice:180,cropClass:'crop-black-candle',desc:'Mattsvart glasburk med guldfärgad logga'};
+  let scent='Vanilla & Warm Amber',addons=[],reason='Exklusiv signaturdesign som passar perfekt för en lyxig känsla.';
+  if(maxB<=80||p.includes('billig')||p.includes('prisvärd')||p.includes('litet')||p.includes('resa')||p.includes('60')){m={name:'Champagne Travel Tin',basePrice:60,cropClass:'crop-tin-candle',desc:'Champagnefärgad metallburk med lock'};reason='Smidigt och prisvärt format på 60 kr.'}
+  else if(p.includes('bubbel')||p.includes('inredning')||p.includes('skulptur')){m={name:'Skulpturalt Bubbelljus',basePrice:119,cropClass:'crop-bubble-candle',desc:'Handgjutet bubbelljus med hängande etikett'};reason='En modern inredningsdetalj som drar blickarna till sig.'}
+  else if(p.includes('spiral')||p.includes('dukning')||p.includes('middag')||p.includes('pelar')){m={name:'Spiralpelarljus',basePrice:129,cropClass:'crop-spiral-candle',desc:'Vridet pelarljus i elfenbensvitt sojavax'};reason='Skapar en elegant stämning vid middagsdukningen.'}
+  else if(p.includes('räffla')||p.includes('spa')||p.includes('kristall')||maxB<=165){m={name:'Räfflat Kristallglas (200 g)',basePrice:159,cropClass:'crop-ribbed-candle',desc:'Räfflat glas med välvd champagneetikett'};reason='Sprider ett gnistrande och rofyllt ljussken.'}
+  else if(p.includes('klar')||p.includes('enkel')||p.includes('klassisk')||maxB<=140){m={name:'Veloura Classic – Klarglas',basePrice:99,cropClass:'crop-glass-candle',desc:'Tidlöst klarglas med vit etikett'};reason='Tidlös och stilren design som passar i alla hem.'}
+  if(p.includes('spa')||p.includes('trä')||p.includes('sandel')||p.includes('lugn')||p.includes('kashmir'))scent='Cashmere & Sandalwood';
+  else if(p.includes('champagne')||p.includes('fräsch')||p.includes('te')||p.includes('fest'))scent='Champagne & White Tea';
+  else if(p.includes('utan doft')||p.includes('oparfym'))scent='Oparfymerat / Rent sojavax';
+  let ex=0;
+  if((p.includes('present')||p.includes('gåva')||p.includes('mamma')||p.includes('ask'))&&(m.basePrice+15<=maxB)){addons.push('Presentförpackning (+15 kr)');ex+=15}
+  if((p.includes('kort')||p.includes('hälsning')||p.includes('födelsedag'))&&(m.basePrice+ex+10<=maxB)){addons.push('Personligt presentkort (+10 kr)');ex+=10}
+  if(lbl&&(m.basePrice+ex+10<=maxB)){addons.push(`Egen etikett: "${lbl}" (+10 kr)`);ex+=10}
+  const tot=m.basePrice+ex;
+  document.getElementById('ai-preview-img').className=m.cropClass;
+  syncAiLabel();
+  document.getElementById('ai-res-name').textContent=m.name;
+  document.getElementById('ai-res-scent').textContent=`Doft: ${scent}`;
+  document.getElementById('ai-res-price').textContent=tot;
+  document.getElementById('ai-res-details').innerHTML=`<li>✦ Modell: ${m.desc} (${m.basePrice} kr)</li><li>✦ Tillägg: ${addons.length?addons.join(', '):'Inga extra tillägg'}</li><li>✦ AI-motivering: ${reason}</li>`;
+  currentAiDesign={name:`${m.name} [AI Design]`,scent,totalPrice:tot,addons:[`Doft: ${scent}`,...addons]};
+}
+function addAiCandleToCart(){addProductToCart(currentAiDesign.name,currentAiDesign.totalPrice,currentAiDesign.addons)}
+function toggleAddon(el,isCard=false){el.classList.toggle('selected');if(isCard)document.getElementById('greeting-wrap').style.display=el.classList.contains('selected')?'block':'none';updateCustomPrice()}
+function updateCustomPrice(){const b=parseInt(document.getElementById('base-candle').value,10);let a=0;document.querySelectorAll('.addon-option.selected').forEach(i=>a+=parseInt(i.getAttribute('data-price'),10));document.getElementById('summary-breakdown').textContent=`Grundpris: ${b} kr + Tillägg: ${a} kr`;document.getElementById('custom-total-price').textContent=b+a}
+function addCustomToCart(){const s=document.getElementById('base-candle'),o=s.options[s.selectedIndex],bn=o.getAttribute('data-name'),bp=parseInt(s.value,10),sc=document.getElementById('scent-select').value;let list=[`Doft: ${sc}`],at=0;document.querySelectorAll('.addon-option.selected').forEach(i=>{const n=i.getAttribute('data-name'),p=parseInt(i.getAttribute('data-price'),10);at+=p;if(n==='Personligt presentkort'){const msg=document.getElementById('greeting-text').value.trim();list.push(msg?`${n} ("${msg}") +${p} kr`:`${n} +${p} kr`)}else list.push(`${n} +${p} kr`)});addProductToCart(bn,bp+at,list)}
+function addProductToCart(name,totalPrice,addons){cart.push({name,totalPrice,addons});renderCart();toggleCart(true)}
+function removeFromCart(i){cart.splice(i,1);renderCart()}
+function renderCart(){const l=document.getElementById('cart-items-list'),c=document.getElementById('cart-count'),t=document.getElementById('cart-total');c.textContent=cart.length;if(!cart.length){l.innerHTML='<p style="color:var(--brown-mid);font-size:.9rem">Din varukorg är tom.</p>';t.textContent='0';return}let sum=0;l.innerHTML='';cart.forEach((it,idx)=>{sum+=it.totalPrice;l.innerHTML+=`<div class="cart-item"><div><div class="cart-item-title">${it.name}</div><div class="cart-item-addons">${it.addons.length?it.addons.join(' • '):'Standardutförande'}</div><div style="font-weight:600;margin-top:.35rem">${it.totalPrice} kr</div></div><button class="remove-item" onclick="removeFromCart(${idx})">Ta bort</button></div>`});t.textContent=sum}
+function toggleCart(o){document.getElementById('cart-modal').style.display=o?'flex':'none'}
+function submitOrder(){const n=document.getElementById('cust-name').value.trim(),c=document.getElementById('cust-contact').value.trim();if(!cart.length)return alert('Lägg till minst ett ljus i varukorgen först.');if(!n||!c)return alert('Fyll i ditt namn och telefonnummer eller e-post.');alert(`Tack för din beställning, ${n}!\n\nTotalt belopp: ${document.getElementById('cart-total').textContent} kr.\nVi på Veloura Glow UF kontaktar dig på ${c}.`);cart=[];renderCart();toggleCart(false)}
+</script>
+</body>
+</html>
