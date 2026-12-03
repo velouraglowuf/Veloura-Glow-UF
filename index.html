@@ -1,307 +1,1050 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veloura Glow UF – Lyxiga Doftljus</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-beige: #F7F3EE;
-            --bg-sand: #EDE4D8;
-            --text-brown: #2C221E;
-            --text-muted: #66564E;
-            --gold: #C5A059;
-            --gold-hover: #B08D48;
-            --white: #FFFFFF;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloura Glow UF – En känsla av lyx, i varje låga.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --beige: #EFE7DC;
+      --sand: #E2D5C3;
+      --champagne: #D4AF37;
+      --champagne-soft: #C8A97E;
+      --brown-dark: #2C211B;
+      --brown-mid: #5C493E;
+      --charcoal: #1A1715;
+      --white: #FFFFFF;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        html {
-            scroll-behavior: smooth;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-beige);
-            color: var(--text-brown);
-            line-height: 1.6;
-        }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--cream);
+      color: var(--brown-dark);
+      line-height: 1.6;
+    }
 
-        h1, h2, h3, .logo {
-            font-family: 'Cormorant Garamond', serif;
-            font-weight: 600;
-        }
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+    }
 
-        /* Header */
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 8%;
-            background-color: var(--bg-beige);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.35);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .logo {
-            font-size: 1.7rem;
-            letter-spacing: 2px;
-            color: var(--text-brown);
-            text-decoration: none;
-        }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--brown-dark);
+    }
 
-        .logo span {
-            color: var(--gold);
-        }
+    .brand-logo svg {
+      width: 28px;
+      height: 28px;
+      color: var(--champagne-soft);
+    }
 
-        nav a {
-            margin-left: 28px;
-            text-decoration: none;
-            color: var(--text-brown);
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            transition: color 0.3s;
-        }
+    .brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
 
-        nav a:hover {
-            color: var(--gold);
-        }
+    nav {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
 
-        /* Hero */
-        .hero {
-            text-align: center;
-            padding: 130px 20px;
-            background: linear-gradient(rgba(44, 34, 30, 0.55), rgba(44, 34, 30, 0.55)), 
-                        url('https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
-            color: var(--white);
-        }
+    nav a {
+      text-decoration: none;
+      color: var(--brown-dark);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.25s;
+    }
 
-        .hero h1 {
-            font-size: 3.6rem;
-            margin-bottom: 12px;
-            letter-spacing: 1px;
-        }
+    nav a:hover {
+      color: var(--champagne-soft);
+    }
 
-        .hero .slogan {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.6rem;
-            color: #F3E5C8;
-            margin-bottom: 20px;
-        }
+    .cart-trigger {
+      background: var(--brown-dark);
+      color: var(--cream);
+      border: 1px solid var(--champagne-soft);
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.25s;
+    }
 
-        .hero p {
-            font-size: 1rem;
-            max-width: 600px;
-            margin: 0 auto 35px;
-            font-weight: 300;
-        }
+    .cart-trigger:hover {
+      background: var(--champagne-soft);
+      color: var(--brown-dark);
+    }
 
-        .btn-gold {
-            display: inline-block;
-            padding: 14px 34px;
-            background-color: var(--gold);
-            color: var(--white);
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            font-size: 0.85rem;
-            border: 1px solid var(--gold);
-            transition: all 0.3s ease;
-        }
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--charcoal) 0%, #2D231D 60%, #3E2F25 100%);
+      color: var(--cream);
+      padding: 5.5rem 8%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+      border-bottom: 3px solid var(--champagne-soft);
+    }
 
-        .btn-gold:hover {
-            background-color: transparent;
-            color: var(--gold);
-        }
+    .hero-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--champagne-soft);
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
 
-        /* Om oss */
-        .about {
-            padding: 90px 8%;
-            text-align: center;
-            max-width: 820px;
-            margin: 0 auto;
-        }
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+      margin-bottom: 0.8rem;
+      color: var(--white);
+    }
 
-        .section-subtitle {
-            color: var(--gold);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.8rem;
-            margin-bottom: 10px;
-            display: block;
-        }
+    .hero-slogan {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.65rem;
+      color: var(--champagne-soft);
+      margin-bottom: 1.5rem;
+    }
 
-        .about h2, .products h2, .contact h2 {
-            font-size: 2.6rem;
-            margin-bottom: 20px;
-        }
+    .hero p {
+      color: #E5DDD3;
+      max-width: 540px;
+      margin-bottom: 2.2rem;
+      font-weight: 300;
+      font-size: 1rem;
+    }
 
-        .about p {
-            color: var(--text-muted);
-            font-size: 1rem;
-            margin-bottom: 15px;
-        }
+    .btn-gold {
+      display: inline-block;
+      background: linear-gradient(135deg, #D9BA8C 0%, #B8935B 100%);
+      color: var(--charcoal);
+      text-decoration: none;
+      padding: 0.95rem 2.2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
 
-        /* Produkter */
-        .products {
-            padding: 85px 8%;
-            background-color: var(--bg-sand);
-            text-align: center;
-        }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(200, 169, 126, 0.3);
+    }
 
-        .price-range {
-            color: var(--text-muted);
-            margin-bottom: 45px;
-            font-size: 0.95rem;
-        }
+    .hero-image-frame {
+      position: relative;
+      border: 1px solid rgba(200, 169, 126, 0.5);
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 8px;
+    }
 
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-            gap: 30px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
+    .hero-crop {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: 86% 20%;
+      border-radius: 4px;
+      display: block;
+    }
 
-        .product-card {
-            background-color: var(--bg-beige);
-            padding: 25px;
-            border: 1px solid rgba(197, 160, 89, 0.35);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.3s ease;
-        }
+    /* Section Containers */
+    section {
+      padding: 5rem 8%;
+    }
 
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem auto;
+    }
 
-        .product-img {
-            width: 100%;
-            height: 250px;
-            background-color: #DFD3C3;
-            margin-bottom: 20px;
-            object-fit: cover;
-        }
+    .section-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--champagne-soft);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
 
-        .product-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 6px;
-        }
+    .section-header h2 {
+      font-size: 2.6rem;
+      color: var(--brown-dark);
+      margin-bottom: 0.8rem;
+    }
 
-        .price {
-            color: var(--gold);
-            font-weight: 500;
-            font-size: 1.05rem;
-            margin-bottom: 12px;
-            display: block;
-        }
+    .section-header p {
+      color: var(--brown-mid);
+      font-size: 0.96rem;
+    }
 
-        .product-card p {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-        }
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 2.2rem;
+    }
 
-        .btn-outline {
-            display: inline-block;
-            padding: 10px 22px;
-            border: 1px solid var(--text-brown);
-            color: var(--text-brown);
-            text-decoration: none;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-        }
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
 
-        .btn-outline:hover {
-            background-color: var(--text-brown);
-            color: var(--white);
-        }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(44, 33, 27, 0.08);
+    }
 
-        /* Kontakt & Beställning */
-        .contact {
-            padding: 90px 8%;
-            text-align: center;
-            max-width: 750px;
-            margin: 0 auto;
-        }
+    .product-img-wrap {
+      position: relative;
+      height: 280px;
+      background: var(--beige);
+      overflow: hidden;
+    }
 
-        .contact p {
-            color: var(--text-muted);
-            margin-bottom: 30px;
-        }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 86% 20%;
+    }
 
-        .contact-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+    .badge-handmade {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(26, 23, 21, 0.88);
+      color: var(--champagne-soft);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 3px;
+      border: 1px solid rgba(200, 169, 126, 0.4);
+    }
 
-        /* Footer */
-        footer {
-            background-color: var(--text-brown);
-            color: var(--bg-beige);
-            text-align: center;
-            padding: 50px 20px;
-        }
+    .product-body {
+      padding: 1.7rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
 
-        footer .logo {
-            color: var(--bg-beige);
-            display: block;
-            margin-bottom: 12px;
-        }
+    .product-scent {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--champagne-soft);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
 
-        footer p {
-            font-size: 0.85rem;
-            color: #C7B9AE;
-            margin-bottom: 6px;
-        }
+    .product-body h3 {
+      font-size: 1.55rem;
+      margin-bottom: 0.6rem;
+      color: var(--brown-dark);
+    }
 
-        @media (max-width: 650px) {
-            header {
-                flex-direction: column;
-                gap: 15px;
-            }
-            nav a {
-                margin: 0 12px;
-            }
-            .hero h1 {
-                font-size: 2.6rem;
-            }
-        }
-    </style>
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--brown-mid);
+      margin-bottom: 1.2rem;
+      flex-grow: 1;
+    }
+
+    .product-specs {
+      font-size: 0.8rem;
+      color: var(--brown-mid);
+      background: var(--cream);
+      padding: 0.6rem 0.85rem;
+      border-radius: 4px;
+      border-left: 2px solid var(--champagne-soft);
+      margin-bottom: 1.3rem;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--beige);
+    }
+
+    .price-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--brown-dark);
+    }
+
+    .btn-add {
+      background: var(--brown-dark);
+      color: var(--cream);
+      border: 1px solid var(--brown-dark);
+      padding: 0.65rem 1.2rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-add:hover {
+      background: var(--champagne-soft);
+      border-color: var(--champagne-soft);
+      color: var(--charcoal);
+    }
+
+    /* Tillval / Customizer Section */
+    .addons-section {
+      background: var(--beige);
+      border-top: 1px solid var(--sand);
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .customizer-box {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      padding: 2.5rem;
+      box-shadow: 0 12px 32px rgba(44, 33, 27, 0.05);
+    }
+
+    .step-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--brown-mid);
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .candle-select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.95rem;
+      border: 1px solid var(--sand);
+      border-radius: 6px;
+      background: var(--cream);
+      color: var(--brown-dark);
+      margin-bottom: 2rem;
+    }
+
+    .addons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .addon-option {
+      border: 1px solid var(--sand);
+      border-radius: 6px;
+      padding: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .addon-option:hover {
+      border-color: var(--champagne-soft);
+    }
+
+    .addon-option.selected {
+      background: #F6EFE6;
+      border: 2px solid var(--champagne-soft);
+    }
+
+    .addon-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .addon-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--brown-dark);
+    }
+
+    .addon-price {
+      font-weight: 600;
+      color: var(--champagne-soft);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .addon-desc {
+      font-size: 0.8rem;
+      color: var(--brown-mid);
+    }
+
+    .greeting-input-wrap {
+      display: none;
+      margin-bottom: 1.8rem;
+    }
+
+    .greeting-input-wrap input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--champagne-soft);
+      border-radius: 6px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .summary-bar {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .summary-details {
+      font-size: 0.9rem;
+      color: #D8CFC4;
+    }
+
+    .summary-total {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--champagne-soft);
+      font-weight: 700;
+    }
+
+    /* Future Ideas Section */
+    .future-section {
+      background: var(--cream);
+    }
+
+    .future-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .future-card {
+      background: var(--white);
+      border: 1px dashed var(--champagne-soft);
+      border-radius: 8px;
+      padding: 1.3rem;
+      text-align: center;
+    }
+
+    .future-badge {
+      display: inline-block;
+      background: var(--beige);
+      color: var(--brown-mid);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+      font-weight: 600;
+    }
+
+    .future-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .future-card p {
+      font-size: 0.84rem;
+      color: var(--brown-mid);
+    }
+
+    /* Cart Drawer */
+    .cart-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 23, 21, 0.65);
+      z-index: 2000;
+      justify-content: flex-end;
+    }
+
+    .cart-panel {
+      background: var(--cream);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      border-left: 2px solid var(--champagne-soft);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--sand);
+      padding-bottom: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+      color: var(--brown-dark);
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cart-item {
+      background: var(--white);
+      border: 1px solid var(--sand);
+      padding: 1rem;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.8rem;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .cart-item-addons {
+      font-size: 0.78rem;
+      color: var(--brown-mid);
+      margin-top: 0.25rem;
+    }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: #9E4747;
+      font-size: 0.78rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .checkout-box {
+      border-top: 1px solid var(--sand);
+      padding-top: 1.2rem;
+      margin-top: 1.2rem;
+    }
+
+    .checkout-box input {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 0.7rem;
+      border: 1px solid var(--sand);
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--charcoal);
+      color: #CFC5B9;
+      text-align: center;
+      padding: 3rem 5%;
+      border-top: 2px solid var(--champagne-soft);
+    }
+
+    footer .brand-name {
+      color: var(--white);
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    footer p {
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 3.5rem 6%;
+      }
+      nav a {
+        display: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <a href="#" class="logo">VELOURA <span>GLOW</span> UF</a>
-        <nav>
-            <a href="#om-oss">Om oss</a>
-            <a href="#produkter">Doftljus</a>
-            <a href="#kontakt">Beställ & Kontakt</a>
-        </nav>
-    </header>
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand-logo">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+      </svg>
+      <span class="brand-name">Veloura Glow</span>
+    </a>
+    <nav>
+      <a href="#vara-ljus">Våra ljus</a>
+      <a href="#tillval">Gör ditt ljus extra speciellt</a>
+      <a href="#framtida-ideer">Framtida idéer</a>
+      <button class="cart-trigger" onclick="toggleCart(true)">
+        Varukorg (<span id="cart-count">0</span>)
+      </button>
+    </nav>
+  </header>
 
-    <section class="hero">
-        <h1>VELOURA GLOW UF</h1>
-        <div class="slogan">”En känsla av lyx, i varje låga.”</div>
-        <p>Lyxiga doftljus i stilren och elegant design som sprider en härlig doft och skapar en mysig, avslappnande känsla i ditt hem.</p>
-        <a href="#produkter" class="btn-gold">Se våra ljus</a>
-    </section>
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <div class="hero-emblem">
+        <span>✦</span> Handgjorda doftljus • Malmö
+      </div>
+      <h1>VELOURA GLOW UF</h1>
+      <div class="hero-slogan">”En känsla av lyx, i varje låga.”</div>
+      <p>
+        Upptäck våra handgjutna doftljus i 100 % naturligt sojavax och mattsvarta glasburkar. 
+        Varje ljus tillverkas för hand med noggrant utvalda doftoljor för att skapa värme, lugn och vardagslyx i ditt hem.
+      </p>
+      <a href="#vara-ljus" class="btn-gold">Se våra ljus</a>
+    </div>
+    <div class="hero-image-frame">
+      <img src="Veloura Glow_ Ljus i varm elegans.png" alt="Veloura Glow UF – Handgjort svart doftljus" class="hero-crop" />
+    </div>
+  </section>
 
-    <section id="om-oss" class="about">
-        <span
+  <!-- Våra produkter -->
+  <section id="vara-ljus">
+    <div class="section-header">
+      <span class="section-tag">Signaturkollektionen</span>
+      <h2>Våra handgjorda doftljus</h2>
+      <p>
+        Alla våra ljus gjuts för hand i exklusiva mattsvarta glasburkar med naturligt sojavax och bomullsveke för en ren och långvarig brinntid.
+      </p>
+    </div>
+
+    <div class="products-grid">
+      <!-- Produkt 1 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="badge-handmade">Handgjort • Svart glasburk</span>
+          <img src="Veloura Glow_ Ljus i varm elegans.png" alt="Veloura Noir – Vanilla & Warm Amber" />
+        </div>
+        <div class="product-body">
+          <span class="product-scent">Varm & Söt</span>
+          <h3>Vanilla & Warm Amber</h3>
+          <p class="product-desc">
+            En mjuk, omfamnande doft av krämig vanilj och varm bärnsten som ger ett rofyllt sken under mysiga hemmakvällar.
+          </p>
+          <div class="product-specs">
+            200 g naturligt sojavax • Mattsvart glasburk • Veloura Glow-etikett
+          </div>
+          <div class="product-footer">
+            <span class="price-tag">159 kr</span>
+            <button class="btn-add" onclick="addProductToCart('Vanilla & Warm Amber (200 g)', 159, [])">
+              Lägg i varukorg
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produkt 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="badge-handmade">Handgjort • Svart glasburk</span>
+          <img src="Veloura Glow_ Ljus i varm elegans.png" alt="Veloura Noir – Cashmere & Sandalwood" />
+        </div>
+        <div class="product-body">
+          <span class="product-scent">Träig & Avslappnande</span>
+          <h3>Cashmere & Sandalwood</h3>
+          <p class="product-desc">
+            Sofistikerade noter av mjuk kashmir och varmt sandelträ som skapar en lugn spakänsla i vardagsrummet.
+          </p>
+          <div class="product-specs">
+            200 g naturligt sojavax • Mattsvart glasburk • Veloura Glow-etikett
+          </div>
+          <div class="product-footer">
+            <span class="price-tag">169 kr</span>
+            <button class="btn-add" onclick="addProductToCart('Cashmere & Sandalwood (200 g)', 169, [])">
+              Lägg i varukorg
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Produkt 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <span class="badge-handmade">Signaturdoft • Svart glasburk</span>
+          <img src="Veloura Glow_ Ljus i varm elegans.png" alt="Veloura Noir – Champagne & White Tea" />
+        </div>
+        <div class="product-body">
+          <span class="product-scent">Fräsch & Lyxig</span>
+          <h3>Champagne & White Tea</h3>
+          <p class="product-desc">
+            Vår mest exklusiva doft med sprudlande toner av champagne och vitt te – perfekt som gåva eller vardagslyx.
+          </p>
+          <div class="product-specs">
+            200 g naturligt sojavax • Mattsvart glasburk • Veloura Glow-etikett
+          </div>
+          <div class="product-footer">
+            <span class="price-tag">179 kr</span>
+            <button class="btn-add" onclick="addProductToCart('Champagne & White Tea (200 g)', 179, [])">
+              Lägg i varukorg
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tillval: Gör ditt ljus extra speciellt -->
+  <section id="tillval" class="addons-section">
+    <div class="section-header">
+      <span class="section-tag">Personlig gåva</span>
+      <h2>Gör ditt ljus extra speciellt</h2>
+      <p>
+        Välj vilket doftljus du vill ha och lägg till valfria tillbehör för en komplett presentupplevelse. Slutpriset räknas ut automatiskt nedan.
+      </p>
+    </div>
+
+    <div class="customizer-box">
+      <label for="base-candle" class="step-label">1. Välj ditt doftljus (grundpris)</label>
+      <select id="base-candle" class="candle-select" onchange="updateCustomPrice()">
+        <option value="159" data-name="Vanilla & Warm Amber (200 g)">Vanilla & Warm Amber (200 g) – 159 kr</option>
+        <option value="169" data-name="Cashmere & Sandalwood (200 g)">Cashmere & Sandalwood (200 g) – 169 kr</option>
+        <option value="179" data-name="Champagne & White Tea (200 g)">Champagne & White Tea (200 g) – 179 kr</option>
+      </select>
+
+      <span class="step-label">2. Välj frivilliga tillval (klicka för att välja)</span>
+      <div class="addons-grid">
+        <div class="addon-option" data-name="Presentförpackning" data-price="20" onclick="toggleAddon(this)">
+          <div class="addon-top">
+            <span class="addon-title">Presentförpackning</span>
+            <span class="addon-price">+20 kr</span>
+          </div>
+          <p class="addon-desc">Elegant presentask som skyddar ljuset och gör det redo att ges bort direkt.</p>
+        </div>
+
+        <div class="addon-option" data-name="Personligt presentkort" data-price="15" onclick="toggleAddon(this, true)">
+          <div class="addon-top">
+            <span class="addon-title">Personligt presentkort</span>
+            <span class="addon-price">+15 kr</span>
+          </div>
+          <p class="addon-desc">Lyxigt kort i krämvitt med din egen personliga hälsning.</p>
+        </div>
+
+        <div class="addon-option" data-name="Tändsticksask" data-price="15" onclick="toggleAddon(this)">
+          <div class="addon-top">
+            <span class="addon-title">Tändsticksask</span>
+            <span class="addon-price">+15 kr</span>
+          </div>
+          <p class="addon-desc">Stilren tändsticksask som matchar ditt ljus perfekt.</p>
+        </div>
+
+        <div class="addon-option" data-name="Extra fin presentetikett" data-price="10" onclick="toggleAddon(this)">
+          <div class="addon-top">
+            <span class="addon-title">Extra fin presentetikett</span>
+            <span class="addon-price">+10 kr</span>
+          </div>
+          <p class="addon-desc">Detaljerad gåvoetikett med guld- och champagnedetaljer.</p>
+        </div>
+      </div>
+
+      <div id="greeting-wrap" class="greeting-input-wrap">
+        <label for="greeting-text" class="step-label">Skriv din hälsning till presentkortet:</label>
+        <input type="text" id="greeting-text" placeholder="T.ex. Grattis på födelsedagen! Kram..." />
+      </div>
+
+      <div class="summary-bar">
+        <div>
+          <div class="summary-details" id="summary-breakdown">
+            Grundpris: 159 kr + Tillval: 0 kr
+          </div>
+          <div class="summary-total">Slutpris: <span id="custom-total-price">159</span> kr</div>
+        </div>
+        <button class="btn-gold" onclick="addCustomToCart()">Lägg i varukorg</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Framtida produktidéer -->
+  <section id="framtida-ideer" class="future-section">
+    <div class="section-header">
+      <span class="section-tag">Kommande kollektion</span>
+      <h2>Framtida produktidéer</h2>
+      <p>
+        Just nu tillverkar vi våra ljus för hand i mattsvarta glasburkar. Här är designidéer vi planerar att utveckla i framtiden när vi utökar med nya formar och behållare:
+      </p>
+    </div>
+
+    <div class="future-grid">
+      <div class="future-card">
+        <span class="future-badge">Framtida produktidé</span>
+        <h3>Skulpturalt Bubbelljus</h3>
+        <p>Handgjutet dekorationsljus i krämvitt sojavax med Veloura Glow-etikett i snöre (kräver silikonform).</p>
+      </div>
+
+      <div class="future-card">
+        <span class="future-badge">Framtida produktidé</span>
+        <h3>Spiralpelarljus</h3>
+        <p>Vridet pelarljus i elfenbensvitt vax för dukning och inredning (kräver pelarform).</p>
+      </div>
+
+      <div class="future-card">
+        <span class="future-badge">Framtida produktidé</span>
+        <h3>Champagne Travel Tin</h3>
+        <p>Doftljus i champagnefärgad metallburk med lock – smidigt att ta med på resan.</p>
+      </div>
+
+      <div class="future-card">
+        <span class="future-badge">Framtida produktidé</span>
+        <h3>Räfflat & Klart Glas</h3>
+        <p>Våra signaturdofter i räfflat och transparent kristallglas med välvd etikett.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Varukorg Modal -->
+  <div id="cart-modal" class="cart-modal" onclick="if(event.target === this) toggleCart(false)">
+    <div class="cart-panel">
+      <div>
+        <div class="cart-header">
+          <h3 class="serif" style="font-size: 1.7rem;">Din varukorg</h3>
+          <button class="close-cart" onclick="toggleCart(false)">&times;</button>
+        </div>
+        <div id="cart-items-list" class="cart-items">
+          <p style="color: var(--brown-mid); font-size: 0.9rem;">Din varukorg är tom.</p>
+        </div>
+      </div>
+
+      <div class="checkout-box">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <span style="font-weight: 600;">Totalt att betala:</span>
+          <span class="serif" style="font-size: 1.8rem; font-weight: 700;"><span id="cart-total">0</span> kr</span>
+        </div>
+        <input type="text" id="cust-name" placeholder="Ditt för- och efternamn" />
+        <input type="text" id="cust-contact" placeholder="Telefonnummer (Swish) eller e-post" />
+        <button class="btn-gold" style="width: 100%;" onclick="submitOrder()">Skicka beställning</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <span class="brand-name">VELOURA GLOW UF</span>
+    <p style="font-style: italic; color: var(--champagne-soft);">”En känsla av lyx, i varje låga.”</p>
+    <p>Handgjorda doftljus i sojavax • Malmö • Instagram: @VelouraGlowUF</p>
+  </footer>
+
+  <script>
+    let cart = [];
+
+    function toggleAddon(element, isGreetingCard = false) {
+      element.classList.toggle('selected');
+      if (isGreetingCard) {
+        const greetingWrap = document.getElementById('greeting-wrap');
+        greetingWrap.style.display = element.classList.contains('selected') ? 'block' : 'none';
+      }
+      updateCustomPrice();
+    }
+
+    function updateCustomPrice() {
+      const select = document.getElementById('base-candle');
+      const basePrice = parseInt(select.value, 10);
+      const selectedAddons = document.querySelectorAll('.addon-option.selected');
+      let addonsTotal = 0;
+
+      selectedAddons.forEach(item => {
+        addonsTotal += parseInt(item.getAttribute('data-price'), 10);
+      });
+
+      const finalPrice = basePrice + addonsTotal;
+      document.getElementById('summary-breakdown').textContent =
+        `Grundpris: ${basePrice} kr + Tillval: ${addonsTotal} kr`;
+      document.getElementById('custom-total-price').textContent = finalPrice;
+    }
+
+    function addCustomToCart() {
+      const select = document.getElementById('base-candle');
+      const selectedOption = select.options[select.selectedIndex];
+      const baseName = selectedOption.getAttribute('data-name');
+      const basePrice = parseInt(select.value, 10);
+
+      const selectedAddons = document.querySelectorAll('.addon-option.selected');
+      let addonsList = [];
+      let addonsTotal = 0;
+
+      selectedAddons.forEach(item => {
+        const name = item.getAttribute('data-name');
+        const price = parseInt(item.getAttribute('data-price'), 10);
+        addonsTotal += price;
+        if (name === 'Personligt presentkort') {
+          const msg = document.getElementById('greeting-text').value.trim();
+          addonsList.push(msg ? `${name} ("${msg}") +${price} kr` : `${name} +${price} kr`);
+        } else {
+          addonsList.push(`${name} +${price} kr`);
+        }
+      });
+
+      addProductToCart(baseName, basePrice + addonsTotal, addonsList);
+    }
+
+    function addProductToCart(name, totalPrice, addons) {
+      cart.push({ name, totalPrice, addons });
+      renderCart();
+      toggleCart(true);
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      const countEl = document.getElementById('cart-count');
+      const totalEl = document.getElementById('cart-total');
+
+      countEl.textContent = cart.length;
+
+      if (cart.length === 0) {
+        list.innerHTML = '<p style="color: var(--brown-mid); font-size: 0.9rem;">Din varukorg är tom.</p>';
+        totalEl.textContent = '0';
+        return;
+      }
+
+      let sum = 0;
+      list.innerHTML = '';
+
+      cart.forEach((item, idx) => {
+        sum += item.totalPrice;
+        const addonsHtml = item.addons.length > 0
+          ? `<div class="cart-item-addons">Tillval: ${item.addons.join(', ')}</div>`
+          : `<div class="cart-item-addons">Inga tillval valda</div>`;
+
+        list.innerHTML += `
+          <div class="cart-item">
+            <div>
+              <div class="cart-item-title">${item.name}</div>
+              ${addonsHtml}
+              <div style="font-weight: 600; margin-top: 0.35rem; color: var(--brown-dark);">${item.totalPrice} kr</div>
+            </div>
+            <button class="remove-item" onclick="removeFromCart(${idx})">Ta bort</button>
+          </div>
+        `;
+      });
+
+      totalEl.textContent = sum;
+    }
+
+    function toggleCart(open) {
+      document.getElementById('cart-modal').style.display = open ? 'flex' : 'none';
+    }
+
+    function submitOrder() {
+      const name = document.getElementById('cust-name').value.trim();
+      const contact = document.getElementById('cust-contact').value.trim();
+
+      if (cart.length === 0) {
+        alert('Lägg till minst ett ljus i varukorgen först.');
+        return;
+      }
+      if (!name || !contact) {
+        alert('Fyll i ditt namn och telefonnummer eller e-post så att vi kan bekräfta din beställning.');
+        return;
+      }
+
+      const total = document.getElementById('cart-total').textContent;
+      alert(`Tack för din beställning, ${name}!\n\nTotalt belopp: ${total} kr.\nVi på Veloura Glow UF kontaktar dig på ${contact} för leverans och betalning.`);
+      cart = [];
+      renderCart();
+      toggleCart(false);
+    }
+  </script>
+</body>
+</html>
