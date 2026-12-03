@@ -1,295 +1,238 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Veloura Glow UF – En känsla av lyx, i varje låga.</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --cream: #FAF7F2;
-      --beige: #EFE7DC;
-      --sand: #E2D5C3;
-      --champagne: #D4AF37;
-      --champagne-soft: #C8A97E;
-      --brown-dark: #2C211B;
-      --brown-mid: #5C493E;
-      --charcoal: #1A1715;
-      --white: #FFFFFF;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Veloura Glow UF – En känsla av lyx, i varje låga.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF7F2;--beige:#EFE7DC;--sand:#E2D5C3;--champagne-soft:#C8A97E;--brown-dark:#2C211B;--brown-mid:#5C493E;--charcoal:#1A1715;--white:#FFFFFF}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--cream);color:var(--brown-dark);line-height:1.6}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;font-weight:600}
+header{position:sticky;top:0;z-index:1000;background:rgba(250,247,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand);padding:1rem 5%;display:flex;justify-content:space-between;align-items:center}
+.brand-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--brown-dark)}
+.brand-logo svg{width:28px;height:28px;color:var(--champagne-soft)}
+.brand-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+nav{display:flex;gap:1.5rem;align-items:center}
+nav a{text-decoration:none;color:var(--brown-dark);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+nav a:hover{color:var(--champagne-soft)}
+.cart-trigger{background:var(--brown-dark);color:var(--cream);border:1px solid var(--champagne-soft);padding:.55rem 1.1rem;border-radius:999px;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.cart-trigger:hover{background:var(--champagne-soft);color:var(--brown-dark)}
+.hero{background:linear-gradient(135deg,var(--charcoal) 0%,#2D231D 60%,#3E2F25 100%);color:var(--cream);padding:5.5rem 8%;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;border-bottom:3px solid var(--champagne-soft)}
+.hero-emblem{color:var(--champagne-soft);margin-bottom:1rem;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.8rem,5vw,4.4rem);letter-spacing:.06em;line-height:1.1;margin-bottom:.8rem;color:var(--white)}
+.hero-slogan{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.65rem;color:var(--champagne-soft);margin-bottom:1.5rem}
+.hero p{color:#E5DDD3;max-width:540px;margin-bottom:2.2rem;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1rem}
+.btn-gold{display:inline-block;background:linear-gradient(135deg,#D9BA8C 0%,#B8935B 100%);color:var(--charcoal);text-decoration:none;padding:.95rem 2rem;border-radius:4px;font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;border:none;cursor:pointer}
+.btn-outline-gold{display:inline-block;background:transparent;color:var(--champagne-soft);text-decoration:none;padding:.95rem 1.8rem;border-radius:4px;font-weight:600;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--champagne-soft)}
+.hero-image-frame{border:1px solid rgba(200,169,126,.5);padding:12px;background:rgba(255,255,255,.03);border-radius:8px}
+.single-crop-box{width:100%;height:360px;overflow:hidden;border-radius:4px;background:var(--charcoal)}
+.single-crop-box img,.product-img-wrap img,.ai-preview-img-box img{width:300%;height:200%;max-width:none;object-fit:cover;display:block;transition:transform .45s ease}
+.crop-glass-candle{transform:translate(0%,0%)}
+.crop-bubble-candle{transform:translate(-33.33%,0%)}
+.crop-black-candle{transform:translate(-66.66%,0%)}
+.crop-ribbed-candle{transform:translate(0%,-50%)}
+.crop-tin-candle{transform:translate(-33.33%,-50%)}
+.crop-spiral-candle{transform:translate(-66.66%,-50%)}
+section{padding:5rem 8%}
+.section-header{text-align:center;max-width:700px;margin:0 auto 3.5rem}
+.section-tag{font-size:.78rem;text-transform:uppercase;letter-spacing:.22em;color:var(--champagne-soft);font-weight:600;display:block;margin-bottom:.5rem}
+.section-header h2{font-size:2.6rem;margin-bottom:.8rem}
+.section-header p{color:var(--brown-mid);font-size:.96rem}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.2rem}
+.product-card{background:var(--white);border:1px solid var(--sand);border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.product-img-wrap{position:relative;height:290px;background:var(--beige);overflow:hidden}
+.badge-handmade{position:absolute;top:14px;left:14px;z-index:5;background:rgba(26,23,21,.88);color:var(--champagne-soft);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .75rem;border-radius:3px;border:1px solid rgba(200,169,126,.4)}
+.product-body{padding:1.6rem;display:flex;flex-direction:column;flex-grow:1}
+.product-scent{font-size:.75rem;text-transform:uppercase;letter-spacing:.15em;color:var(--champagne-soft);font-weight:600;margin-bottom:.3rem}
+.product-body h3{font-size:1.5rem;margin-bottom:.6rem}
+.product-desc{font-size:.88rem;color:var(--brown-mid);margin-bottom:1.2rem;flex-grow:1}
+.product-specs{font-size:.78rem;color:var(--brown-mid);background:var(--cream);padding:.55rem .8rem;border-radius:4px;border-left:2px solid var(--champagne-soft);margin-bottom:1.2rem}
+.product-footer{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid var(--beige)}
+.price-tag{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700}
+.btn-add{background:var(--brown-dark);color:var(--cream);border:none;padding:.65rem 1.1rem;border-radius:4px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.btn-add:hover{background:var(--champagne-soft);color:var(--charcoal)}
+.ai-section{background:linear-gradient(180deg,#231C18 0%,#1A1715 100%);color:var(--cream);border-top:2px solid var(--champagne-soft);border-bottom:2px solid var(--champagne-soft)}
+.ai-section .section-header h2{color:var(--white)}
+.ai-section .section-header p{color:#D8CFC4}
+.ai-studio-grid{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem}
+.ai-controls-card,.ai-result-card{background:rgba(255,255,255,.04);border:1px solid rgba(200,169,126,.35);border-radius:10px;padding:2.2rem;display:flex;flex-direction:column;justify-content:space-between}
+.ai-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.15em;color:var(--champagne-soft);font-weight:600;margin-bottom:.6rem;display:block}
+.ai-textarea{width:100%;min-height:105px;padding:1rem;border-radius:6px;border:1px solid rgba(200,169,126,.5);background:rgba(26,23,21,.85);color:var(--white);font-family:inherit;font-size:.92rem;margin-bottom:1rem}
+.ai-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.ai-chip{background:rgba(200,169,126,.12);border:1px solid rgba(200,169,126,.4);color:#EFE7DC;padding:.45rem .85rem;border-radius:999px;font-size:.76rem;cursor:pointer}
+.ai-chip:hover{background:var(--champagne-soft);color:var(--charcoal)}
+.ai-input-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem}
+.ai-input{width:100%;padding:.8rem .95rem;border-radius:6px;border:1px solid rgba(200,169,126,.4);background:rgba(26,23,21,.85);color:var(--white);font-family:inherit;font-size:.88rem}
+.ai-preview-img-box{width:100%;height:250px;border-radius:6px;overflow:hidden;position:relative;border:1px solid rgba(200,169,126,.45);margin-bottom:1.2rem}
+.ai-custom-badge{position:absolute;bottom:12px;left:12px;right:12px;background:rgba(26,23,21,.9);border:1px solid var(--champagne-soft);color:var(--cream);padding:.55rem .9rem;border-radius:4px;text-align:center;font-family:'Cormorant Garamond',serif;font-size:1.15rem}
+.ai-result-title{font-size:1.65rem;color:var(--champagne-soft);margin-bottom:.35rem}
+.ai-result-meta{font-size:.85rem;color:#E5DDD3;margin-bottom:.8rem}
+.ai-result-list{list-style:none;font-size:.83rem;color:#CFC5B9;margin-bottom:1.2rem;border-top:1px solid rgba(200,169,126,.25);padding-top:.8rem}
+.ai-result-list li{margin-bottom:.35rem}
+.ai-price-row{display:flex;justify-content:space-between;align-items:center;padding-top:1rem;border-top:1px solid rgba(200,169,126,.3)}
+.addons-section{background:var(--beige);border-top:1px solid var(--sand);border-bottom:1px solid var(--sand)}
+.customizer-box{max-width:1020px;margin:0 auto;background:var(--white);border:1px solid var(--sand);border-radius:10px;padding:2.5rem}
+.step-row{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem}
+.step-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.15em;color:var(--brown-mid);font-weight:600;margin-bottom:.6rem;display:block}
+.candle-select{width:100%;padding:.9rem 1rem;font-family:inherit;font-size:.92rem;border:1px solid var(--sand);border-radius:6px;background:var(--cream)}
+.addons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem;margin-bottom:2rem}
+.addon-option{border:1px solid var(--sand);border-radius:6px;padding:1.1rem;cursor:pointer;background:var(--cream);display:flex;flex-direction:column;justify-content:space-between}
+.addon-option.selected{background:#F6EFE6;border:2px solid var(--champagne-soft)}
+.addon-top{display:flex;justify-content:space-between;gap:.5rem;margin-bottom:.5rem}
+.addon-title{font-weight:600;font-size:.92rem}
+.addon-price{font-weight:600;color:var(--champagne-soft);font-size:.9rem}
+.addon-desc{font-size:.8rem;color:var(--brown-mid)}
+.greeting-input-wrap{display:none;margin-bottom:1.8rem}
+.greeting-input-wrap input{width:100%;padding:.85rem 1rem;border:1px solid var(--champagne-soft);border-radius:6px;font-family:inherit}
+.summary-bar{background:var(--charcoal);color:var(--cream);padding:1.5rem 2rem;border-radius:8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.5rem}
+.summary-details{font-size:.9rem;color:#D8CFC4}
+.summary-total{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--champagne-soft);font-weight:700}
+.cart-modal{display:none;position:fixed;inset:0;background:rgba(26,23,21,.65);z-index:2000;justify-content:flex-end}
+.cart-panel{background:var(--cream);width:100%;max-width:440px;height:100%;padding:2rem;display:flex;flex-direction:column;justify-content:space-between;overflow-y:auto;border-left:2px solid var(--champagne-soft)}
+.cart-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--sand);padding-bottom:1rem;margin-bottom:1.2rem}
+.close-cart{background:none;border:none;font-size:1.6rem;cursor:pointer}
+.cart-items{flex-grow:1;display:flex;flex-direction:column;gap:1rem}
+.cart-item{background:var(--white);border:1px solid var(--sand);padding:1rem;border-radius:6px;display:flex;justify-content:space-between;gap:.8rem}
+.cart-item-title{font-weight:600;font-size:.92rem}
+.cart-item-addons{font-size:.78rem;color:var(--brown-mid);margin-top:.25rem}
+.remove-item{background:none;border:none;color:#9E4747;font-size:.78rem;cursor:pointer;text-decoration:underline}
+.checkout-box{border-top:1px solid var(--sand);padding-top:1.2rem;margin-top:1.2rem}
+.checkout-box input{width:100%;padding:.75rem;margin-bottom:.7rem;border:1px solid var(--sand);border-radius:4px;font-family:inherit}
+footer{background:var(--charcoal);color:#CFC5B9;text-align:center;padding:3rem 5%;border-top:2px solid var(--champagne-soft)}
+footer .brand-name{color:var(--white);display:block;margin-bottom:.4rem}
+footer p{font-size:.85rem;margin-bottom:.4rem}
+@media(max-width:860px){.hero,.ai-studio-grid,.step-row,.ai-input-row{grid-template-columns:1fr}nav a{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a href="#" class="brand-logo">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>
+    <span class="brand-name">Veloura Glow</span>
+  </a>
+  <nav>
+    <a href="#vara-ljus">Våra ljus</a>
+    <a href="#ai-designer">AI Ljusdesigner</a>
+    <a href="#tillval">Tillägg</a>
+    <button class="cart-trigger" onclick="toggleCart(true)">Varukorg (<span id="cart-count">0</span>)</button>
+  </nav>
+</header>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<section class="hero">
+  <div>
+    <div class="hero-emblem">✦ Handgjorda doftljus • Malmö</div>
+    <h1>VELOURA GLOW UF</h1>
+    <div class="hero-slogan">”En känsla av lyx, i varje låga.”</div>
+    <p>Upptäck hela vår kollektion av handgjutna doft- och designljus i 100 % naturligt sojavax (60 kr – 180 kr). Välj din favoritmodell, skapa ditt eget ljus med vår AI-designer och lägg till lyxiga tillbehör.</p>
+    <div class="hero-actions">
+      <a href="#vara-ljus" class="btn-gold">Se alla 6 ljus</a>
+      <a href="#ai-designer" class="btn-outline-gold">✦ Testa AI Ljusdesigner</a>
+    </div>
+  </div>
+  <div class="hero-image-frame">
+    <div class="single-crop-box">
+      <img src="Veloura Glow_ Ljus i varm elegans.png" alt="Veloura Glow UF" class="crop-black-candle" />
+    </div>
+  </div>
+</section>
 
-    html {
-      scroll-behavior: smooth;
-    }
+<section id="vara-ljus">
+  <div class="section-header">
+    <span class="section-tag">Hela kollektionen • 60 kr – 180 kr</span>
+    <h2>Våra handgjorda ljus</h2>
+    <p>Samtliga ljus gjuts för hand med naturligt sojavax, bomullsveke och Veloura Glows signaturdesign.</p>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img-wrap"><span class="badge-handmade">Champagne Tin • 60 kr</span><img src="Veloura Glow_ Ljus i varm elegans.png" alt="Champagne Travel Tin" class="crop-tin-candle" /></div>
+      <div class="product-body">
+        <span class="product-scent">Smidig & Lyxig</span>
+        <h3>Champagne Travel Tin</h3>
+        <p class="product-desc">Elegant doftljus i champagnefärgad metallburk med lock – perfekt som liten gåva eller att ta med på resan.</p>
+        <div class="product-specs">Naturligt sojavax • Champagnefärgad burk med lock</div>
+        <div class="product-footer"><span class="price-tag">60 kr</span><button class="btn-add" onclick="addProductToCart('Champagne Travel Tin', 60, [])">Lägg i varukorg</button></div>
+      </div>
+    </div>
 
-    body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: var(--cream);
-      color: var(--brown-dark);
-      line-height: 1.6;
-    }
+    <div class="product-card">
+      <div class="product-img-wrap"><span class="badge-handmade">Klassisk • Klarglas</span><img src="Veloura Glow_ Ljus i varm elegans.png" alt="Veloura Classic" class="crop-glass-candle" /></div>
+      <div class="product-body">
+        <span class="product-scent">Tidlös & Ren</span>
+        <h3>Veloura Classic – Klarglas</h3>
+        <p class="product-desc">Stilrent doftljus i transparent glasbehållare som sprider ett varmt, mjukt sken genom det krämvita sojavaxet.</p>
+        <div class="product-specs">Naturligt sojavax • Klarglas • Veloura Glow-etikett</div>
+        <div class="product-footer"><span class="price-tag">99 kr</span><button class="btn-add" onclick="addProductToCart('Veloura Classic – Klarglas', 99, [])">Lägg i varukorg</button></div>
+      </div>
+    </div>
 
-    h1, h2, h3, .serif {
-      font-family: 'Cormorant Garamond', serif;
-      font-weight: 600;
-    }
+    <div class="product-card">
+      <div class="product-img-wrap"><span class="badge-handmade">Handgjort • Skulpturalt</span><img src="Veloura Glow_ Ljus i varm elegans.png" alt="Bubbelljus" class="crop-bubble-candle" /></div>
+      <div class="product-body">
+        <span class="product-scent">Inredningsdetalj</span>
+        <h3>Skulpturalt Bubbelljus</h3>
+        <p class="product-desc">Handgjutet bubbelljus i krämvitt vax med vår hängande Veloura Glow-etikett i snöre – en modern designklassiker.</p>
+        <div class="product-specs">Handgjutet sojavax • Hängande presentetikett</div>
+        <div class="product-footer"><span class="price-tag">119 kr</span><button class="btn-add" onclick="addProductToCart('Skulpturalt Bubbelljus', 119, [])">Lägg i varukorg</button></div>
+      </div>
+    </div>
 
-    /* Navigation */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: rgba(250, 247, 242, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--sand);
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    <div class="product-card">
+      <div class="product-img-wrap"><span class="badge-handmade">Handgjort • Pelarljus</span><img src="Veloura Glow_ Ljus i varm elegans.png" alt="Spiralpelarljus" class="crop-spiral-candle" /></div>
+      <div class="product-body">
+        <span class="product-scent">Elegant Dukning</span>
+        <h3>Spiralpelarljus</h3>
+        <p class="product-desc">Vridet pelarljus i elfenbensvitt sojavax med hängande Veloura Glow-etikett som lyfter hela dukningen.</p>
+        <div class="product-specs">Handgjutet sojavax • Hängande etikett i snöre</div>
+        <div class="product-footer"><span class="price-tag">129 kr</span><button class="btn-add" onclick="addProductToCart('Spiralpelarljus', 129, [])">Lägg i varukorg</button></div>
+      </div>
+    </div>
 
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: var(--brown-dark);
-    }
+    <div class="product-card">
+      <div class="product-img-wrap"><span class="badge-handmade">Lyx • Räfflat Glas</span><img src="Veloura Glow_ Ljus i varm elegans.png" alt="Räfflat Kristallglas" class="crop-ribbed-candle" /></div>
+      <div class="product-body">
+        <span class="product-scent">Varm & Gnistrande</span>
+        <h3>Räfflat Kristallglas</h3>
+        <p class="product-desc">Räfflat glas som bryter lågans sken på ett vackert sätt, prytt med vår välvda champagnefärgade etikett.</p>
+        <div class="product-specs">200 g naturligt sojavax • Räfflat glas • Välvd etikett</div>
+        <div class="product-footer"><span class="price-tag">159 kr</span><button class="btn-add" onclick="addProductToCart('Räfflat Kristallglas (200 g)', 159, [])">Lägg i varukorg</button></div>
+      </div>
+    </div>
 
-    .brand-logo svg {
-      width: 28px;
-      height: 28px;
-      color: var(--champagne-soft);
-    }
+    <div class="product-card">
+      <div class="product-img-wrap"><span class="badge-handmade">Signatur • Svart Glasburk</span><img src="Veloura Glow_ Ljus i varm elegans.png" alt="Veloura Noir" class="crop-black-candle" /></div>
+      <div class="product-body">
+        <span class="product-scent">Exklusiv Signatur</span>
+        <h3>Veloura Noir – Svart Glas</h3>
+        <p class="product-desc">Vår mest exklusiva modell i mattsvart glasburk med guldfärgad logga och extra fyllig doftspridning.</p>
+        <div class="product-specs">200 g naturligt sojavax • Mattsvart glasburk • Guldtryck</div>
+        <div class="product-footer"><span class="price-tag">180 kr</span><button class="btn-add" onclick="addProductToCart('Veloura Noir – Svart Glas (200 g)', 180, [])">Lägg i varukorg</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    .brand-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-weight: 700;
-    }
-
-    nav {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: var(--brown-dark);
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-weight: 500;
-      transition: color 0.25s;
-    }
-
-    nav a:hover {
-      color: var(--champagne-soft);
-    }
-
-    .cart-trigger {
-      background: var(--brown-dark);
-      color: var(--cream);
-      border: 1px solid var(--champagne-soft);
-      padding: 0.55rem 1.1rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: all 0.25s;
-    }
-
-    .cart-trigger:hover {
-      background: var(--champagne-soft);
-      color: var(--brown-dark);
-    }
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, var(--charcoal) 0%, #2D231D 60%, #3E2F25 100%);
-      color: var(--cream);
-      padding: 5.5rem 8%;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 3rem;
-      align-items: center;
-      border-bottom: 3px solid var(--champagne-soft);
-    }
-
-    .hero-emblem {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      color: var(--champagne-soft);
-      margin-bottom: 1rem;
-      font-size: 0.8rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(2.8rem, 5vw, 4.4rem);
-      letter-spacing: 0.06em;
-      line-height: 1.1;
-      margin-bottom: 0.8rem;
-      color: var(--white);
-    }
-
-    .hero-slogan {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.65rem;
-      color: var(--champagne-soft);
-      margin-bottom: 1.5rem;
-    }
-
-    .hero p {
-      color: #E5DDD3;
-      max-width: 540px;
-      margin-bottom: 2.2rem;
-      font-weight: 300;
-      font-size: 1rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-
-    .btn-gold {
-      display: inline-block;
-      background: linear-gradient(135deg, #D9BA8C 0%, #B8935B 100%);
-      color: var(--charcoal);
-      text-decoration: none;
-      padding: 0.95rem 2rem;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px rgba(200, 169, 126, 0.3);
-    }
-
-    .btn-outline-gold {
-      display: inline-block;
-      background: transparent;
-      color: var(--champagne-soft);
-      text-decoration: none;
-      padding: 0.95rem 1.8rem;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      border: 1px solid var(--champagne-soft);
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-outline-gold:hover {
-      background: rgba(200, 169, 126, 0.15);
-    }
-
-    /* Enskild bildbeskärning för alla 6 rutor i 3x2-kollaget */
-    .hero-image-frame {
-      position: relative;
-      border: 1px solid rgba(200, 169, 126, 0.5);
-      padding: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border-radius: 8px;
-    }
-
-    .single-crop-box {
-      width: 100%;
-      height: 360px;
-      overflow: hidden;
-      border-radius: 4px;
-      position: relative;
-      background: var(--charcoal);
-    }
-
-    .single-crop-box img,
-    .product-img-wrap img,
-    .ai-preview-img-box img {
-      width: 300%;
-      height: 200%;
-      max-width: none;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s ease;
-    }
-
-    .crop-glass-candle { transform: translate(0%, 0%); }
-    .crop-bubble-candle { transform: translate(-33.33%, 0%); }
-    .crop-black-candle { transform: translate(-66.66%, 0%); }
-    .crop-ribbed-candle { transform: translate(0%, -50%); }
-    .crop-tin-candle { transform: translate(-33.33%, -50%); }
-    .crop-spiral-candle { transform: translate(-66.66%, -50%); }
-
-    /* Section Containers */
-    section {
-      padding: 5rem 8%;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto 3.5rem auto;
-    }
-
-    .section-tag {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.22em;
-      color: var(--champagne-soft);
-      font-weight: 600;
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-
-    .section-header h2 {
-      font-size: 2.6rem;
-      color: var(--brown-dark);
-      margin-bottom: 0.8rem;
-    }
-
-    .section-header p {
-      color: var(--brown-mid);
-      font-size: 0.96rem;
-    }
-
-    /* Products Grid */
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2.2rem;
-    }
-
-    .product-card {
-      background: var(--white);
-      border: 1px solid var(--sand);
-      border-radius: 8px;
-      overflow: hidden;
+<section id="ai-designer" class="ai-section">
+  <div class="section-header">
+    <span class="section-tag">✦ Veloura Glow AI Studio</span>
+    <h2>Bilda ditt eget ljus med AI</h2>
+    <p>Beskriv en känsla, ett tillfälle eller vem ljuset är till – så tar vår AI fram ett skräddarsytt ljus med rätt modell, doft, etikett och tillägg.</p>
+  </div>
+  <div class="ai-studio-grid">
+    <div class="ai-controls-card">
+      <div>
+        <label for="ai-prompt" class="ai-label">1. Beskriv ditt drömljus eller tillfälle</label>
+        <textarea id="ai-prompt" class="ai-textarea" placeholder="T.ex. Jag vill ge bort ett lyxigt svart ljus i present till min mamma som älskar vanilj och guld, med presentask och kort..."></textarea>
+        <div class="ai-chips">
+          <button type="button" class="ai-chip" onclick="setAiPrompt('Lyxig födelsedagspresent i svart glas med vanilj och presentförpackning')">✦ Födelsedagspresent</button>
+          <button type="button" class="ai-chip" onclick="setAiPrompt('Avslappnande spakväll hemma med sandelträ och räfflat glas')">✦ Avslappnande spakväll</button>
+          <button type="button" class="ai-chip" onclick="setAiPrompt('Snyggt spiralpelarljus till middagsdukning')">✦ Middagsdukning</button>
+          <button type="button" class="ai-chip" onclick="setAiPrompt('Litet och prisvärt reseljus med fräsch champagne-doft')">✦ Prisvärd gåva (60 kr)</button>
+        </div>
+        <div class="ai-input-row">
+          <div>
+            <label for="ai-label-text" class="ai-label">2. Egen text på etiketten</label>
+            <input type="text" id="ai-label-text" class="ai-input" placeholder="T.ex. Till världens bästa mamma" oninput="syncAi
